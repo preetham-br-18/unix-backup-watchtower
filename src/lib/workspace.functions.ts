@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { getCookie, setCookie } from "@tanstack/react-start/server";
+import { getCookie, setCookie, setResponseHeader } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { emptyWorkspace, type Workspace } from "./backup-engine";
 function workspaceId() {
@@ -18,6 +18,7 @@ function workspaceId() {
 }
 export const getWorkspace = createServerFn({ method: "GET" }).handler(
   async (): Promise<Workspace> => {
+    setResponseHeader("Cache-Control", "private, no-store");
     const id = workspaceId();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data, error } = await supabaseAdmin
@@ -97,13 +98,11 @@ export const saveWorkspace = createServerFn({ method: "POST" })
     if (!id || !z.string().uuid().safeParse(id).success)
       throw new Error("Open your workspace before saving.");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin
-      .from("backup_workspaces")
-      .upsert({
-        id,
-        state: JSON.parse(JSON.stringify(data)),
-        updated_at: new Date().toISOString(),
-      });
+    const { error } = await supabaseAdmin.from("backup_workspaces").upsert({
+      id,
+      state: JSON.parse(JSON.stringify(data)),
+      updated_at: new Date().toISOString(),
+    });
     if (error) throw new Error("Could not save the workspace. Please try again.");
     return { saved: true };
   });
