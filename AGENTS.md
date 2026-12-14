@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## UnixGuard architecture
+- Keep archive operations in the browser-safe backup engine; valid USTAR/gzip bytes and Web Crypto hashes ensure honest Unix demonstrations.
+- Persist workspace state through cookie-scoped server functions with no public table grants; the secret HttpOnly workspace cookie isolates visitors without accounts.
+- Never send uploaded backup bytes, original source bytes, or identifying log entries to Cloud; ephemeral backups live only in the Query cache.
+- Share workspace state and mutation handling in WorkspaceProvider; all management URLs use the validated section route and URL search state.
+- Cron is an open-browser timeout simulation only; never describe it as an installed or unattended Unix job.

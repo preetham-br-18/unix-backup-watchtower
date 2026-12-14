@@ -1,0 +1,1 @@
+CREATE TABLE public.backup_workspaces (id uuid PRIMARY KEY, state jsonb NOT NULL, updated_at timestamptz NOT NULL DEFAULT now()); GRANT ALL ON public.backup_workspaces TO service_role; ALTER TABLE public.backup_workspaces ENABLE ROW LEVEL SECURITY;
